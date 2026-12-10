@@ -3,3 +3,8 @@ node_modules/
 !.env.example
 .pglite/
 *.log
+__pycache__/
+.xchat/
+xchat/accounts.json
+own.json
+pin.txt
