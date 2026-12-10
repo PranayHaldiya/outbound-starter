@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite/biome/core"],
+  "linter": {
+    "rules": {
+      "style": {
+        // eve derives tool/connection/skill names from filenames, and this project
+        // uses snake_case (e.g. agent/tools/get_user_preferences.ts). Disable the
+        // kebab-case filename rule so those names aren't flagged.
+        "useFilenamingConvention": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      // The outbound console's page is one hand-written HTML file with inline CSS and JS,
+      // served as is by Vercel. Its API function in console/api is still checked.
+      "includes": ["console/public/**"],
+      "assist": { "enabled": false },
+      "formatter": { "enabled": false },
+      "linter": { "enabled": false }
+    }
+  ]
+}

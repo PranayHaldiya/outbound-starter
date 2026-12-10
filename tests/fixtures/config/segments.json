@@ -1,0 +1,11 @@
+{
+  "founders": {
+    "dm1": "SEGMENT: founders. Open on what they are building right now, then one easy question about it.",
+    "reply": "SEGMENT: founders. Offer a 15 minute call once they've said something real about what they build."
+  },
+  "gtm": {
+    "dm1": "SEGMENT: go-to-market. Ask the easy question about the tools their team tries.",
+    "invite": "SEGMENT: go-to-market. Any reason to connect comes from their GTM work.",
+    "reply": "SEGMENT: go-to-market. Answer with the go-to-market framing."
+  }
+}

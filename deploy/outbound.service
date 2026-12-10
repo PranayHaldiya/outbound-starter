@@ -1,0 +1,14 @@
+# A systemd user service that keeps the engine running. Copy to ~/.config/systemd/user/outbound.service,
+# set WorkingDirectory, then: systemctl --user daemon-reload && systemctl --user enable --now outbound
+[Unit]
+Description=LinkedIn outbound engine (dry run unless OUTBOUND_LIVE=1 in .env.local)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/outbound-starter
+ExecStart=/usr/bin/env pnpm -s outbound run --every 4
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

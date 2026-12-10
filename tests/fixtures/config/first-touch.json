@@ -1,0 +1,8 @@
+{
+  "founders": {
+    "first": "hey {{first_name}}, saw you're building something new! are you raising soon? would love to hear what you're working on",
+    "after_note": "thanks for connecting {{first_name}}! are you raising soon? would love to hear what you're working on",
+    "vary": true,
+    "follow_up_days": 7
+  }
+}

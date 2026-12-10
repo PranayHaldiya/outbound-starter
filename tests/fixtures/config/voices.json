@@ -1,0 +1,14 @@
+{
+  "sam": {
+    "voice": "Sam is Acme's co-founder and CEO and writes to other founders as a peer.",
+    "lowercase": true
+  },
+  "alex": {
+    "voice": "Alex is an engineer at Acme: friendly and direct, short lines.",
+    "lowercase": true
+  },
+  "jo": {
+    "voice": "Jo works on engineering at Acme: relaxed and specific.",
+    "lowercase": true
+  }
+}

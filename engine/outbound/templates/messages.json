@@ -1,0 +1,8 @@
+{
+  "reviewed": false,
+  "note": "Fallback copy, used only when no drafter is set up (OUTBOUND_DRAFTS=0). Rewrite these for your product, then set reviewed to true: nothing can be approved while reviewed is false. Variables: {{first_name}} {{company}} {{title}} {{headcount}} {{sender_first_name}}.",
+  "invite_note": null,
+  "dm1": "Thanks for connecting, {{first_name}}. Curious how your team at {{company}} handles <the problem you solve> today?",
+  "dm1_existing": "Hi {{first_name}}, hope you're well. Curious how your team at {{company}} handles <the problem you solve> today?",
+  "dm2": "Hi {{first_name}}, last note from me. If <the problem> ever comes up at {{company}}, happy to show you what we built in 15 minutes. No worries if not."
+}
