@@ -1,0 +1,11 @@
+[Unit]
+Description=Socket for signing approved X Chat answers
+
+[Socket]
+ListenStream=/run/outbound-xchat-send.sock
+# Only the engine's user may ask.
+SocketUser=YOUR_USER
+SocketMode=0600
+
+[Install]
+WantedBy=sockets.target

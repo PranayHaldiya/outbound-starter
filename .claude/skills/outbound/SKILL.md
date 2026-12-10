@@ -1,5 +1,5 @@
 ---
-description: Run and answer questions about this LinkedIn outbound engine (invites, first messages, follow-ups and answers drafted by Claude, approved in Slack, sent through Unipile via Corsair). Use when asked about outbound status, leads, drafts, approvals, replies, follow-ups, pausing, enrolling or changing the engine.
+description: Run and answer questions about this LinkedIn and X outbound engine (invites, first messages, follow-ups and answers drafted by Claude, approved in Slack, sent through Unipile via Corsair). Use when asked about outbound status, leads, drafts, approvals, replies, follow-ups, pausing, enrolling or changing the engine.
 ---
 
 # Outbound engine
@@ -42,6 +42,12 @@ Claude sorts each reply: interested, not interested, out of office, redirect, ro
 - A sender with `answer_after_minutes` in its config lets an untouched answer go out after that many minutes; ❌ or a thread reply stops it.
 - Writing to a lead yourself in LinkedIn ends their sequence and closes a waiting answer.
 - LinkedIn chats can be read only about 100 times a day per account through Unipile: never add jobs that read chats; the engine keeps every message it sees in `outbound_message`.
+
+## X
+
+- X senders (`--channel x`) send first DMs and follow-ups through the X API, up to 15 a day, and suggest public-reply angles when DMs are closed; a person posts those by hand.
+- Replies arrive in encrypted X Chat. Without the reader (`xchat/install.sh`) a reply shows as a card without its text. With `x_answers: api` (needs that person's sending key) an approved answer is sent sealed; otherwise the person sends it in the X app and the card closes when their message shows up.
+- Never ask anyone for their X Chat PIN in chat, and never switch a sender to `--x-answers api` without its owner's yes.
 
 ## Teaching the drafts
 

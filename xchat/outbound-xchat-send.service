@@ -1,0 +1,35 @@
+[Unit]
+Description=Signs approved X Chat answers for the outbound engine (no network)
+Requires=outbound-xchat-send.socket
+
+[Service]
+ExecStart=/opt/outbound-xchat/venv/bin/python -I /opt/outbound-xchat/send.py
+# install.sh adds one LoadCredentialEncrypted line per account in accounts.json (keys.conf drop-in).
+DynamicUser=yes
+StateDirectory=outbound-xchat-send
+PrivateNetwork=yes
+# Loopback inside its own network only: the kit asks there which message format to send.
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+LimitCORE=0
+MemoryMax=512M

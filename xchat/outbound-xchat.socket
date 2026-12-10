@@ -1,0 +1,11 @@
+[Unit]
+Description=Socket for reading X Chat messages (decrypt only)
+
+[Socket]
+ListenStream=/run/outbound-xchat.sock
+# Only the engine's user may ask.
+SocketUser=YOUR_USER
+SocketMode=0600
+
+[Install]
+WantedBy=sockets.target

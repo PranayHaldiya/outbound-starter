@@ -1,8 +1,8 @@
 # Outbound starter
 
-A LinkedIn outbound engine that runs from your own account. It sends connection invites, first messages, follow-ups and InMails. Claude writes every message for the one person it goes to, and nothing reaches a lead until someone approves it in Slack. Replies are read and sorted, and Claude drafts an answer that waits for the same approval.
+A LinkedIn and X outbound engine that runs from your own accounts. On LinkedIn it sends connection invites, first messages, follow-ups and InMails; on X it sends DMs, answers replies in X Chat and suggests public replies. Claude writes every message for the one person it goes to, and nothing reaches a lead until someone approves it in Slack. Replies are read and sorted, and Claude drafts an answer that waits for the same approval.
 
-It reaches LinkedIn through [Unipile](https://www.unipile.com) and Slack through [Corsair](https://corsair.dev), so the engine never holds those keys itself.
+It reaches LinkedIn through [Unipile](https://www.unipile.com), and X and Slack through [Corsair](https://corsair.dev), so the engine never holds those keys itself.
 
 ## What it does
 
@@ -23,6 +23,7 @@ It reaches LinkedIn through [Unipile](https://www.unipile.com) and Slack through
 | --- | --- | --- |
 | [Unipile](https://www.unipile.com) account with your LinkedIn connected | sending and reading LinkedIn | paid, about $50 a month |
 | [Corsair](https://corsair.dev) account with Unipile and Slack connected | the engine reaches both through one link | free to start |
+| For X: an X account connected in Corsair | DMs, answers, public reply suggestions | |
 | Anthropic API key (or a Claude Code login) | drafting, research, sorting replies | usage-based, a few cents a lead |
 | Postgres, e.g. a free [Neon](https://neon.tech) database | the engine's state | free |
 | A machine that stays on (a small server, a Mac mini) | running the engine every few minutes | |
@@ -72,6 +73,32 @@ Tips that worked for us:
 - When you offer a call, say what it's for, and offer it once.
 - Read the first 20 drafts closely and turn every fix into a line in the brief or a learned rule.
 
+## X (Twitter)
+
+The same engine works X accounts: one sender per X account, connected in Corsair (corsair.dev, the X app).
+
+```sh
+pnpm outbound sender add --id me-x --channel x --account "Account 1" --owner "Your Name" --tz America/New_York --writes-as me
+```
+
+`--account` is the X connection's name in Corsair, and `--writes-as me` makes its drafts use your voice from `config/voices.json`. Enroll leads that have an `x_handle` (or `twitter_url`) column with `enroll --sender me-x`.
+
+- **First DMs and follow-ups** (`x_dm1`, `x_dm2`) go out through the X API, up to 15 a day per account. X stopped plain DMs to people who never wrote to you on 9 December 2026, so check that cold first DMs still go through before you count on them.
+- **Public replies.** When someone's DMs are closed, the engine reads their newest post and suggests an angle for a public reply in Slack. A person writes and posts the reply by hand.
+- **Replies in X Chat.** X DMs are end-to-end encrypted (X Chat). Without a key the engine sees that someone replied but not what they wrote, and posts a card so you read it and answer in the X app. With your X Chat key on the machine it reads the reply, drafts an answer, and can send it sealed after your ✅.
+
+### Setting up X Chat (optional)
+
+This needs Python 3 and systemd on a Linux machine. Your key stays on that machine only.
+
+1. `cp xchat/accounts.example.json xchat/accounts.json` and add one entry per X sender (your X user id is printed in step 2).
+2. Fetch your own key record: `pnpm tsx --env-file=.env.local xchat/setup/fetch-own-keys.ts "Account 1" ./own.json`
+3. Make a Python environment with X's kit: `python3 -m venv .xchat && .xchat/bin/pip install --require-hashes -r xchat/requirements.txt`
+4. Put your X Chat PIN in a file only you can read (`read -s PIN; umask 077; printf %s "$PIN" > pin.txt`), then unlock once: `.xchat/bin/python -I xchat/setup/unlock.py pin.txt own.json me-x` (add `--send` to also save the key that sends answers). It never retries: X deletes the key after too many wrong PINs. Delete `pin.txt` and `own.json` afterwards.
+5. `xchat/install.sh` installs the reader (decrypt only, no network) and, when a sending key was saved, the signer. Then `pnpm outbound sender set me-x --x-answers api` lets approved answers go out sealed; without it you send them by hand in the X app.
+
+If you reset X Chat in the app, your key changes: run steps 2 to 5 again.
+
 ## Running it with an agent
 
 `.claude/skills/outbound/SKILL.md` teaches Claude Code (or any agent that reads skills) to run the engine for you: check status, approve or reject drafts, stop a lead, and pause your account. It lists what it may do on its own and what it must ask you first.
@@ -80,7 +107,7 @@ Tips that worked for us:
 
 `pnpm test` runs the engine's tests on an in-memory database, with their own config in `tests/fixtures/config`. `pnpm validate` runs lint and the type check.
 
-Optional parts that are in the code but not set up here: email sequences through Instantly, X (Twitter) DMs and answers, a Unipile webhook for instant replies (polling is the default), and reading booked calls from Cal.com.
+Optional parts that are in the code but not set up here: email sequences through Instantly, webhooks for instant LinkedIn and X replies (polling is the default: LinkedIn chats often, X once an hour), and reading booked calls from Cal.com (`sender set --cal`).
 
 ## License
 

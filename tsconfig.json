@@ -10,5 +10,10 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["engine/**/*.ts", "lib/**/*.ts", "scripts/**/*.ts"]
+  "include": [
+    "engine/**/*.ts",
+    "lib/**/*.ts",
+    "scripts/**/*.ts",
+    "xchat/**/*.ts"
+  ]
 }

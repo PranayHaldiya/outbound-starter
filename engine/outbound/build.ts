@@ -199,9 +199,9 @@ export const modelBackend = (
 };
 
 /** The decrypt-only X Chat reader's socket (`xchat/install.sh`). */
-const XCHAT_SOCKET = "/run/corsair-xchat.sock";
+const XCHAT_SOCKET = "/run/outbound-xchat.sock";
 /** The X Chat answer signer's socket, there once someone's sending key is saved. */
-const XCHAT_SEND_SOCKET = "/run/corsair-xchat-send.sock";
+const XCHAT_SEND_SOCKET = "/run/outbound-xchat-send.sock";
 
 /**
  * The check on the LinkedIn webhook, from `UNIPILE_SERVICE_API_KEY` and `OUTBOUND_UNIPILE_WEBHOOK` (the
